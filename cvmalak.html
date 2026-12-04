@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malak Ahmed - CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, #fbcfe8 0%, transparent 32%),
+        radial-gradient(circle at 88% 85%, #fef9c3 0%, transparent 36%),
+        #fff7fb;
+      color: #1f122b;
+      line-height: 1.65;
+      padding: 28px 16px;
+    }
+
+    .cv-sheet {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #fffdf7;
+      border: 3px solid #1f122b;
+      border-radius: 22px;
+      box-shadow: 10px 10px 0 #ec4899;
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(125deg, #be185d 0%, #ec4899 62%, #f472b6 100%);
+      color: #ffffff;
+      padding: 36px 40px 32px;
+      border-bottom: 3px solid #1f122b;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .monogram {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #facc15;
+      color: #1f122b;
+      border: 3px solid #1f122b;
+      box-shadow: 4px 4px 0 #1f122b;
+      display: grid;
+      place-items: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      transform: rotate(-4deg);
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.35rem;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .role-badge {
+      display: inline-block;
+      margin-top: 8px;
+      background: #facc15;
+      color: #1f122b;
+      font-family: "Space Mono", "Courier New", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border: 2px solid #1f122b;
+      border-radius: 999px;
+      box-shadow: 3px 3px 0 #1f122b;
+    }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+    }
+
+    aside {
+      background: #fef9c3;
+      border-right: 3px solid #1f122b;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    main {
+      padding: 30px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: "Space Mono", "Courier New", monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #1f122b;
+      background: #fde047;
+      border: 2px solid #1f122b;
+      padding: 4px 12px;
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 #ec4899;
+      margin-bottom: 12px;
+    }
+
+    aside .section-tag {
+      background: #fbcfe8;
+      box-shadow: 3px 3px 0 #1f122b;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-list li {
+      background: #ffffff;
+      border: 2px solid #1f122b;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      word-break: break-word;
+    }
+
+    .contact-label {
+      display: block;
+      font-family: "Space Mono", "Courier New", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #be185d;
+      margin-bottom: 2px;
+    }
+
+    .contact-list a {
+      color: #1f122b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-list a:hover {
+      color: #be185d;
+      text-decoration: underline;
+    }
+
+    .skills-grid {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skills-grid li {
+      background: #ffffff;
+      color: #1f122b;
+      border: 2px solid #1f122b;
+      box-shadow: 2px 2px 0 #ec4899;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .skills-grid li span {
+      color: #be185d;
+      margin-right: 4px;
+    }
+
+    .skills-grid li.cert-pill {
+      background: #fdf2f8;
+      border-color: #be185d;
+      box-shadow: 2px 2px 0 #1f122b;
+    }
+
+    .sidebar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-list li {
+      background: #ffffff;
+      border: 2px solid #1f122b;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-level {
+      font-family: "Space Mono", "Courier New", monospace;
+      font-size: 0.74rem;
+      color: #be185d;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 2px solid #1f122b;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 5px 5px 0 #fde047;
+    }
+
+    .about-card {
+      background: #fdf2f8;
+      box-shadow: 5px 5px 0 #ec4899;
+      font-size: 0.96rem;
+      color: #1f122b;
+    }
+
+    .entry-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #1f122b;
+    }
+
+    .entry-pill {
+      font-family: "Space Mono", "Courier New", monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #fdf2f8;
+      color: #be185d;
+      border: 1.5px solid #be185d;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .entry-subtitle {
+      margin-top: 4px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #5b4b66;
+    }
+
+    ul.bullet-list {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: #5b4b66;
+      font-size: 0.92rem;
+    }
+
+    ul.bullet-list li {
+      margin-bottom: 5px;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .cert-item {
+      background: #fffdf7;
+      border: 2px solid #1f122b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 3px 3px 0 #fbcfe8;
+    }
+
+    .cert-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #1f122b;
+    }
+
+    .cert-org {
+      font-family: "Space Mono", "Courier New", monospace;
+      font-size: 0.75rem;
+      color: #be185d;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 760px) {
+      .cv-grid {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        border-right: none;
+        border-bottom: 3px solid #1f122b;
+      }
+
+      header,
+      main,
+      aside {
+        padding: 24px 20px;
+      }
+
+      header h1 {
+        font-size: 1.85rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .cv-sheet {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-sheet">
+    <header>
+      <div class="identity">
+        <div class="monogram">M</div>
+        <div>
+          <h1>Malak Ahmed Ewies</h1>
+          <span class="role-badge">SOC Analyst</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="cv-grid">
+      <aside>
+        <section id="contact">
+          <h2 class="section-tag">Contact</h2>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:malakahmedali511@gmail.com">malakahmedali511@gmail.com</a>
+            </li>
+            <li>
+              <span class="contact-label">Phone</span>
+              <a href="tel:01128596492">01128596492</a>
+            </li>
+            <li>
+              <span class="contact-label">Location</span>
+              Cairo, Egypt
+            </li>
+          </ul>
+        </section>
+
+        <section id="skills">
+          <h2 class="section-tag">Skills &amp; Certs</h2>
+          <ul class="skills-grid">
+            <li class="cert-pill"><span>&#10004;</span> CCNA</li>
+            <li class="cert-pill"><span>&#10004;</span> CCNP</li>
+            <li class="cert-pill"><span>&#10004;</span> MCSA</li>
+            <li class="cert-pill"><span>&#10004;</span> CompTIA Security+</li>
+            <li class="cert-pill"><span>&#10004;</span> CompTIA CySA+</li>
+            <li class="cert-pill"><span>&#10004;</span> Cisco CyberOps Associate</li>
+            <li class="cert-pill"><span>&#10004;</span> BTL1</li>
+            <li><span>&#10004;</span> SOC Analysis</li>
+            <li><span>&#10004;</span> Network Security</li>
+            <li><span>&#10004;</span> SIEM &amp; Log Analysis</li>
+            <li><span>&#10004;</span> Incident Response</li>
+            <li><span>&#10004;</span> Threat Monitoring</li>
+            <li><span>&#10004;</span> Cybersecurity</li>
+            <li><span>&#10004;</span> Artificial Intelligence</li>
+          </ul>
+        </section>
+
+        <section id="languages">
+          <h2 class="section-tag">Languages</h2>
+          <ul class="sidebar-list">
+            <li>Arabic <span class="lang-level">Native</span></li>
+            <li>English <span class="lang-level">Working</span></li>
+          </ul>
+        </section>
+
+        <section id="soft-skills">
+          <h2 class="section-tag">Soft Skills</h2>
+          <ul class="skills-grid">
+            <li><span>&#10004;</span> Analytical Thinking</li>
+            <li><span>&#10004;</span> Incident Triage</li>
+            <li><span>&#10004;</span> Problem Solving</li>
+            <li><span>&#10004;</span> Documentation</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main>
+        <section id="summary">
+          <h2 class="section-tag">About Me</h2>
+          <div class="card about-card">
+            <p>
+              I am an Artificial Intelligence student at ERU with two years of experience in cybersecurity and a strong interest in network security and SOC analysis. I focus on monitoring network traffic, analyzing logs, and handling security alerts.
+            </p>
+          </div>
+        </section>
+
+        <section id="education">
+          <h2 class="section-tag">Education</h2>
+          <article class="card">
+            <div class="entry-header">
+              <span class="entry-title">Bachelor’s Degree in Artificial Intelligence</span>
+            </div>
+            <div class="entry-subtitle">ERU (Egyptian Russian University)</div>
+          </article>
+        </section>
+
+        <section id="experience">
+          <h2 class="section-tag">Experience</h2>
+          <article class="card">
+            <div class="entry-header">
+              <span class="entry-title">Cybersecurity &amp; Network Defense</span>
+              <span class="entry-pill">2 Years</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Monitoring network traffic and security alerts to spot suspicious activity.</li>
+              <li>Using CCNA, CCNP, and MCSA skills to support network and Windows server security.</li>
+              <li>Checking system logs and helping investigate security incidents.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section id="certifications">
+          <h2 class="section-tag">Certifications</h2>
+          <div class="cert-grid">
+            <div class="cert-item">
+              <div class="cert-name">CompTIA Security+</div>
+              <div class="cert-org">CompTIA</div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-name">CompTIA CySA+</div>
+              <div class="cert-org">CompTIA</div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-name">Cisco CyberOps Associate</div>
+              <div class="cert-org">Cisco</div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-name">Blue Team Level 1 (BTL1)</div>
+              <div class="cert-org">Security Blue Team</div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-name">CCNA &amp; CCNP</div>
+              <div class="cert-org">Cisco</div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-name">MCSA</div>
+              <div class="cert-org">Microsoft</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
